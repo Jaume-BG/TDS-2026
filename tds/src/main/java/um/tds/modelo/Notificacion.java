@@ -3,60 +3,25 @@ package um.tds.modelo;
 import java.time.LocalDateTime;
 
 public class Notificacion {
-	
-	private int id;
-	private LocalDateTime fechaHora;
-	private String mensaje;
-	private double importeAcumulado;
-	private double limiteAplicado;
-	
-	public Notificacion(LocalDateTime fechaHora, String mensaje, double importeAcumulado, double limiteAplicado) {
-		this.id;
-		this.fechaHora = fechaHora;
-		this.mensaje = mensaje;
-		this.importeAcumulado = importeAcumulado;
-		this.limiteAplicado = limiteAplicado;
-	}
+    private long id;
+    private LocalDateTime fechaHora;
+    private String mensaje;
+    private int importeAcumulado;
 
-	public int getId() {
-		return id;
-	}
+    public Notificacion(long id, LocalDateTime fechaHora, String mensaje, int importeAcumulado) {
+        this.id = id;
+        this.fechaHora = fechaHora;
+        this.mensaje = mensaje;
+        this.importeAcumulado = importeAcumulado;
+    }
 
-	public void setId(int id) {
-		this.id = id;
-	}
+    public long getId() { return id; }
+    public LocalDateTime getFechaHora() { return fechaHora; }
+    public String getMensaje() { return mensaje; }
+    public int getImporteAcumulado() { return importeAcumulado; }
 
-	public LocalDateTime getFechaHora() {
-		return fechaHora;
-	}
-
-	public void setFechaHora(LocalDateTime fechaHora) {
-		this.fechaHora = fechaHora;
-	}
-
-	public String getMensaje() {
-		return mensaje;
-	}
-
-	public void setMensaje(String mensaje) {
-		this.mensaje = mensaje;
-	}
-
-	public double getImporteAcumulado() {
-		return importeAcumulado;
-	}
-
-	public void setImporteAcumulado(double importeAcumulado) {
-		this.importeAcumulado = importeAcumulado;
-	}
-
-	public double getLimiteAplicado() {
-		return limiteAplicado;
-	}
-
-	public void setLimiteAplicado(double limiteAplicado) {
-		this.limiteAplicado = limiteAplicado;
-	}
-	
-
+    @Override
+    public String toString() {
+        return String.format("[%s] %s (Acumulado: %.2f €)", fechaHora, mensaje, importeAcumulado);
+    }
 }

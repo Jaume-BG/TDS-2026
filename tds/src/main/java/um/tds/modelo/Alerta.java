@@ -4,8 +4,11 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class Alerta {
+	private static final AtomicLong GENERADOR_ID = new AtomicLong(1);
+	
 	private int id;
 	private int limite;
 	private EstrategiaPeriodoAlerta periodicidad;
@@ -118,7 +121,7 @@ public class Alerta {
 		String mensaje = String.format("Alerta superada [%s]: gasto acumulado de %s € frente a un límite de %s €.",
 				nombreCategoria, importeAcumulado, this.limite);
 		
-		Notificacion notificacion = new Notificacion(LocalDateTime.now(), mensaje, importeAcumulado, this.limite);
+		Notificacion notificacion = new Notificacion(GENERADOR_ID.getAndIncrement(), LocalDateTime.now(), mensaje, importeAcumulado);
 		
 		this.historial.add(notificacion);
 		return notificacion;
