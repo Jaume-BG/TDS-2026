@@ -4,6 +4,5 @@ module um.tds {
 	requires javafx.base;
 	requires jdk.compiler;
 
-    opens um.tds.fxml to javafx.fxml;
     exports um.tds.aplicacion;
 }
