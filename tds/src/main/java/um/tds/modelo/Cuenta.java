@@ -49,7 +49,22 @@ public class Cuenta {
 	public Map <Integer, Gasto> obtenerGastos() {
 		return Collections.unmodifiableMap(lista_gastos);
 	}
-	
+
+		public List<Gasto> filtrarGastos(FiltroGastos filtro) {
+		return filtro.aplicar(lista_gastos.values());
+	}
+
+	/** Se recalculan a partir de los gastos actuales, incluyendo altas y bajas. */
+	public Map<String, BigDecimal> obtenerSaldosCompartidos() {
+		Map<String, BigDecimal> saldos = new LinkedHashMap<>();
+		for (Gasto gasto : lista_gastos.values()) {
+			if (gasto instanceof GastoCompartido) {
+				((GastoCompartido) gasto).calcularSaldos().forEach(
+						(participante, saldo) -> saldos.merge(participante, saldo, BigDecimal::add));
+			}
+		}
+		return Collections.unmodifiableMap(saldos);
+	}
 	
 	
 	
